@@ -1,0 +1,7 @@
+{
+  "name": "can-i-pet-that-dawg",
+  "description": "Make the dog wag its tail.",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module"
+}
