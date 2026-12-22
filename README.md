@@ -17,7 +17,7 @@ Built with three.js. Run `npm ci` and `npm run dev` with Node 24 (`.nvmrc`). `np
 - Being stroked with the fur, from head to tail. Ears, chin, chest and belly can be scratched any way you like.
 - Not having their paws or tail touched. You can't wag it for them.
 
-**The dogs.** Husky, Cockapoo, Labrador, Dachshund, Corgi and Greyhound. Each one's spot is always the same, so you can get to know them.
+**The dogs.** Husky, Cockapoo and Labrador, with a Dachshund, a Corgi and a Greyhound on the way. Each one's spot is always the same, so you can get to know them.
 
 Dev shortcuts: `?dog=husky`, `?mood=90`, `?zones` (shows the places you can stroke) and, on the dev server, `?orbit` (turns the camera freely). `window.game` is available in development.
 

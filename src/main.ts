@@ -39,7 +39,7 @@ try {
   app.innerHTML = '<p class="note">These dogs need WebGL, which this browser has turned off.</p>'
   throw e
 }
-const ui = new UI(app, dogs)
+const ui = new UI(app, dogs.filter((d) => !d.soon))
 const hand = new Hand(canvas)
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
