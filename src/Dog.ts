@@ -139,9 +139,9 @@ export class Dog {
     const head = this.joints.get('head')!.bone.getWorldPosition(v1)
 
     // the mood sets the pose
-    if (stage === 0) Object.assign(to, { ears: -20, nod: 7, turn: -9, look: 16, worry: 0.45, neck: 5 })
+    if (stage === 0) Object.assign(to, { ears: -20, nod: 7, turn: -4, look: 4, worry: 0.45, neck: 5 })
     else if (stage === 1) Object.assign(to, { ears: 9, nod: -5, turn: 16, neck: -4, soft: 0.05 })
-    else if (stage === 2) Object.assign(to, { ears: -6, nod: 0, turn: 18, soft: 0.65, lean: 0.4, lift: 0.12 })
+    else if (stage === 2) Object.assign(to, { ears: -6, nod: 0, turn: 18, soft: 0.8, lean: 0.4, lift: 0.12 })
     else if (stage === 3) Object.assign(to, { ears: 3, nod: -4, turn: 20, soft: 0.5, lean: 0.5, lift: 0.6, jaw: 5 })
     else Object.assign(to, { ears: -9, nod: -7, turn: 24, soft: 0.6, lean: 0.35, lift: 1, sway: 1, jaw: 19, tongue: 1 })
 
@@ -152,11 +152,11 @@ export class Dog {
       const near = head.distanceTo(target) < this.size * 0.45 // being stroked on the head: push into it, don't stare at it
       to.turn += near ? 0 : clamp(from.y, -45, 45) * 0.4
       to.nod += near ? -3 : clamp(from.x, -25, 40) * 0.25
-      to.look += clamp(from.y - to.turn, -22, 22) * (stage === 0 ? 0.9 : 0.6)
+      to.look += clamp(from.y - to.turn, -15, 15) * (stage === 0 ? 0.9 : 0.6)
       to.peek += clamp(from.x - to.nod, -14, 14) * 0.5
     } else {
       if (stage === 4) to.turn = clamp(from.y, -58, 58) * 0.75 // beaming at the player
-      to.look += clamp(from.y - to.turn, -20, 20) * 0.8
+      to.look += clamp(from.y - to.turn, -13, 13)
     }
     if (mood.hint && Math.sin(t * 1.1) > 0.35) {
       const spot = this.zones.find((z) => z.name === `zone_${this.breed.spot}`)
@@ -170,14 +170,14 @@ export class Dog {
     if (mood.onSpot) {
       to.tilt += 13
       to.nod -= 6
-      to.soft = Math.max(to.soft, 0.85)
+      to.soft = 1
       to.worry = 0
       to.lean += 0.25
       to.thump = 1
     }
     if (mood.sulk > 0) {
-      Object.assign(to, { ears: -32, turn: -24, nod: 10, tilt: 0, soft: 0, worry: 1, lean: -0.7, jaw: 0, tongue: 0, crouch: 0.6, lift: 0 })
-      to.look = 22 // a look
+      Object.assign(to, { ears: -30, turn: -16, nod: 10, tilt: 0, soft: 0, worry: 1, lean: -0.7, jaw: 0, tongue: 0, crouch: 0.6, lift: 0 })
+      to.look = 15 // a look
       if (mood.why === 'tail') to.tuck = 1
     }
 
@@ -221,7 +221,7 @@ export class Dog {
     for (const [side, sign] of [['l', 1], ['r', -1]] as const) {
       const up = (this.joints.get(`ear_${side}_1`)?.way.y ?? 1) > 0 ? 1 : -1 // hanging ears swing the other way
       const flick = side === 'l' ? this.flick * Math.sin(this.flick * 9) * 13 : 0
-      this.bend(`ear_${side}_1`, (p.ears * (up > 0 ? 1 : 0.6) + flick) * up, 0, (p.ears < 0 ? p.ears * 0.35 : 0) * sign * -up)
+      this.bend(`ear_${side}_1`, (p.ears * (up > 0 ? 1 : 0.6) + flick) * up, 0, (p.ears < 0 ? p.ears * (up > 0 ? 0.9 : 0.35) : 0) * sign * up)
       this.bend(`ear_${side}_2`, (p.ears * 0.4 + flick * 0.6) * up + panting * p.sway)
     }
 
