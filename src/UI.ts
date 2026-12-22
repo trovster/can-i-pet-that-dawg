@@ -109,9 +109,11 @@ export class UI {
     this.live.textContent = say[stage](breed.name.toLowerCase())
   }
 
-  wagged(breed: Breed) {
+  /** `focus` is for keyboard players: Enter then plays again, and the arrow keys still stroke. */
+  wagged(breed: Breed, focus: boolean) {
     this.card.querySelector('h2')!.textContent = `Good ${breed.name}!`
     this.card.hidden = false
+    if (focus) this.card.querySelector<HTMLElement>('.again')!.focus()
   }
 
   playing() {

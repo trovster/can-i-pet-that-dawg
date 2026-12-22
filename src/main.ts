@@ -130,7 +130,7 @@ function frame(dt: number) {
     else if (name === 'happy') sound?.sigh()
     else if (name === 'wag') {
       if (!still.matches) stage.view = 'tail'
-      ui.wagged(breed)
+      ui.wagged(breed, hand.via === 'keys')
       breed.id === 'husky' ? sound?.awoo() : sound?.woof()
     }
   }
