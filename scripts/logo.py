@@ -31,10 +31,10 @@ def line(text, size, x, y, track=0, bounce=0, tall=1):
 
 
 W, H = 1200, 600
-small, top_y = 152, 158
+small, top_y = 152, 138
 top = line('CAN I PET THAT', small, (W - width('CAN I PET THAT', small, 6)) / 2, top_y, 6, 5)
 big = 100 * 836 / width('DAWG', 100)
-x0, base = 66, 542
+x0, base = 66, 484
 TALL = 1.38
 word = line('DAWG', big, x0, base, 2, 7, TALL)
 cap = big * 0.72 * TALL  # height of the letters
@@ -48,9 +48,11 @@ def at(x, y):
 ears = (f'M{at(.16, 1.0)} C{at(-.12, 1.06)} {at(-.34, .84)} {at(-.27, .55)} C{at(-.23, .4)} {at(-.05, .42)} {at(.02, .58)} C{at(.07, .72)} {at(.11, .82)} {at(.24, .88)} Z '
         f'M{at(.6, 1.02)} C{at(.86, 1.1)} {at(1.12, .94)} {at(1.12, .66)} C{at(1.12, .5)} {at(.97, .46)} {at(.87, .6)} C{at(.8, .72)} {at(.74, .82)} {at(.58, .87)} Z')
 qx = x0 + 836 + 130  # the question mark: a tail, thick at the root and curling to a pale tip, over a paw print
-tail = f'M{qx - 66} 292 C{qx - 66} 218 {qx - 4} 190 {qx + 46} 212 C{qx + 106} 240 {qx + 104} 318 {qx + 48} 356 C{qx + 18} 378 {qx + 4} 388 {qx} 416'
-tip = f'M{qx - 66} 292 C{qx - 66} 262 {qx - 56} 240 {qx - 38} 224'
-paw = ''.join(f'<ellipse cx="{qx + dx}" cy="{500 + dy}" rx="{rx}" ry="{ry}" transform="rotate({r} {qx + dx} {500 + dy})"/>'
+qy = 211  # its top lines up with the word's, so the paw hangs below
+tail = (f'M{qx - 66} {qy + 100} C{qx - 66} {qy + 26} {qx - 4} {qy - 2} {qx + 46} {qy + 20} C{qx + 106} {qy + 48} {qx + 104} {qy + 126} {qx + 48} {qy + 164} '
+        f'C{qx + 18} {qy + 186} {qx + 4} {qy + 196} {qx} {qy + 224}')
+tip = f'M{qx - 66} {qy + 100} C{qx - 66} {qy + 70} {qx - 56} {qy + 48} {qx - 38} {qy + 32}'
+paw = ''.join(f'<ellipse cx="{qx + dx}" cy="{qy + 308 + dy}" rx="{rx}" ry="{ry}" transform="rotate({r} {qx + dx} {qy + 308 + dy})"/>'
               for dx, dy, rx, ry, r in [(0, 25, 31, 25, 0), (-37, -5, 12, 17, -28), (-14, -21, 12, 18, -8), (14, -21, 12, 18, 8), (37, -5, 12, 17, 28)])
 
 
