@@ -271,6 +271,13 @@ export class Dog {
     return { x: radToDeg(Math.atan2(-d.y, Math.hypot(d.x, d.z))), y: radToDeg(Math.atan2(d.x, d.z)) }
   }
 
+  /** Grows `box` to hold the tail where it is now. */
+  reach(box: Box3) {
+    const at = (i: number, v: Vector3) => this.joints.get(`tail_${i}`)!.bone.getWorldPosition(v)
+    for (let i = 1; i < 6; i++) box.expandByPoint(at(i, v1))
+    box.expandByPoint(at(6, v2).add(v2.clone().sub(v1).multiplyScalar(1.3))) // the tip is beyond the last joint
+  }
+
   dispose() {
     this.root.traverse((o) => {
       if (!(o instanceof Mesh)) return

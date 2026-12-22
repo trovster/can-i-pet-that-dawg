@@ -1,6 +1,6 @@
 import {
   DirectionalLight, MathUtils, Mesh, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator,
-  Scene, ShadowMaterial, Vector3, WebGLRenderer, type Box3,
+  Box3, Scene, ShadowMaterial, Vector3, WebGLRenderer,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import type { Dog } from './Dog'
@@ -39,6 +39,7 @@ export class Stage {
   private key = new DirectionalLight(0xfff1de, 2.4)
   private dog: Dog | null = null
   private angle = FACE
+  private wagging = new Box3() // the dog with room for its raised tail
   /** Where to look from: the face, or the tail once it wags. */
   view: 'face' | 'tail' = 'face'
 
@@ -72,6 +73,7 @@ export class Stage {
     this.dog = dog
     this.angle = FACE
     this.view = 'face'
+    this.wagging.copy(dog.box)
     this.scene.add(dog.root)
     const mid = dog.box.getCenter(new Vector3()), s = dog.size
     this.key.position.set(mid.x + s * 2.2, s * 3.4, mid.z + s * 1.9)
@@ -90,7 +92,11 @@ export class Stage {
   }
 
   frame() {
-    if (this.dog) frame(this.camera, this.dog.box, this.angle, MathUtils.clamp((FACE - this.angle) / (FACE - TAIL), 0, 1))
+    if (!this.dog) return
+    const low = MathUtils.clamp((FACE - this.angle) / (FACE - TAIL), 0, 1), box = this.dog.box.clone()
+    box.min.lerp(this.wagging.min, low)
+    box.max.lerp(this.wagging.max, low)
+    frame(this.camera, box, this.angle, low)
   }
 
   resize() {
@@ -105,7 +111,8 @@ export class Stage {
 
   draw(dt: number) {
     const to = this.view === 'tail' ? TAIL : FACE
-    if (Math.abs(this.angle - to) > 0.01) {
+    if (this.view === 'tail') this.dog?.reach(this.wagging)
+    if (this.view === 'tail' || Math.abs(this.angle - to) > 0.01) {
       this.angle = MathUtils.damp(this.angle, to, 0.9, dt)
       this.frame()
     }
