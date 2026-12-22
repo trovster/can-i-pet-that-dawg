@@ -1,0 +1,15 @@
+{
+  "name": "Can I Pet That Dawg?",
+  "short_name": "Pet That Dawg",
+  "description": "Make the dog wag its tail.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6dfbf",
+  "theme_color": "#f6dfbf",
+  "icons": [
+    { "src": "assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

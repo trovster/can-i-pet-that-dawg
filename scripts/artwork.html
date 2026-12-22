@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <title>Can I Pet That Dawg? artwork</title>
+  <style>
+    body { margin: 20px; font: 16px system-ui; background: #ddd; }
+    canvas { display: block; max-width: 100%; margin: 6px 0 24px; background: repeating-conic-gradient(#ccc 0 25%, #eee 0 50%) 0 0 / 24px 24px; }
+  </style>
+  <h1>Artwork</h1>
+  <p>Every shipped picture, rendered from the game's own dogs and light. <code>npm run artwork</code> saves them; see docs/artwork.md.</p>
+  <script type="module">
+    import { Dog } from '../src/Dog.ts'
+    import { dogs } from '../src/dogs.ts'
+    import { calm } from '../src/Mood.ts'
+    import { frame, Stage } from '../src/Scene.ts'
+
+    const image = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i }
+    const logo = await image('/brand/logo.svg')
+    const studio = document.createElement('canvas')
+    const stage = new Stage(studio)
+
+    /** A dog in a mood, on a see-through background. */
+    async function pose(breed, w, h, { value = 30, angle = 35, zoom = 1, x = 0, y = 0, time = 2.35, shadow = true } = {}) {
+      const dog = await Dog.load(breed)
+      dog.gentle = true
+      stage.show(dog)
+      stage.renderer.setPixelRatio(1)
+      stage.renderer.setSize(w, h, false)
+      stage.camera.aspect = w / h
+      frame(stage.camera, dog.box, angle)
+      stage.camera.zoom = zoom
+      stage.camera.setViewOffset(w, h, x * w, y * h, w, h)
+      stage.camera.updateProjectionMatrix()
+      const mood = calm(value)
+      Math.random = () => 0.99 // no blinks or twitches
+      for (let t = 0; t < time; t += 1 / 60) dog.update(1 / 60, mood, null, stage.camera.position)
+      stage.renderer.render(stage.scene, stage.camera)
+      const out = document.createElement('canvas')
+      out.width = w
+      out.height = h
+      out.getContext('2d').drawImage(studio, 0, 0)
+      stage.camera.clearViewOffset()
+      return out
+    }
+
+    const made = {}
+    function make(name, w, h, type, quality) {
+      const c = document.createElement('canvas')
+      c.width = w
+      c.height = h
+      const label = document.createElement('div')
+      label.textContent = `${name} (${w} × ${h})`
+      document.body.append(label, c)
+      made[name] = () => c.toDataURL(type, quality)
+      return c.getContext('2d')
+    }
+    function glow(g, w, h, inner, outer, x = 0.5, y = 0.42) {
+      const r = g.createRadialGradient(w * x, h * y, 0, w * x, h * y, Math.max(w, h) * 0.75)
+      r.addColorStop(0, inner)
+      r.addColorStop(1, outer)
+      g.fillStyle = r
+      g.fillRect(0, 0, w, h)
+    }
+
+    const ready = []
+    for (const d of dogs) {
+      if (!(await fetch(`/assets/models/${d.id}.glb`, { method: 'HEAD' })).headers.get('content-type')?.includes('gltf')) continue
+      ready.push(d)
+      make(`img/${d.id}.webp`, 720, 720, 'image/webp', 0.86).drawImage(await pose(d, 720, 720, { value: 30 }), 0, 0)
+    }
+
+    make('ui/logo.webp', 1200, 600, 'image/webp', 0.92).drawImage(logo, 0, 0, 1200, 600)
+
+    const star = ready.find((d) => d.id === 'husky')
+    const face = await pose(star, 1024, 1024, { value: 100, zoom: 2.35, x: -0.41, y: -0.62, time: 2.35 })
+    for (const [name, size] of [['ui/icon-512.png', 512], ['ui/icon-192.png', 192], ['ui/apple-touch-icon.png', 180], ['ui/favicon-32.png', 32]]) {
+      const g = make(name, size, size, 'image/png')
+      glow(g, size, size, '#ffb38a', '#e4572e')
+      g.imageSmoothingQuality = 'high'
+      g.drawImage(face, 0, 0, size, size)
+    }
+
+    const card = make('img/og-image.jpg', 1200, 630, 'image/jpeg', 0.88)
+    glow(card, 1200, 630, '#fffaf0', '#f0cf9f', 0.32, 0.5)
+    card.drawImage(await pose(star, 1200, 630, { value: 100, zoom: 1.02, x: -0.2, y: 0.01, angle: 20 }), 0, 0)
+    card.drawImage(logo, 40, 150, 560, 280)
+
+    window.artwork = Object.fromEntries(Object.entries(made).map(([k, f]) => [k, f()]))
+    document.title = 'done'
+  </script>
+</html>

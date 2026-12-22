@@ -45,7 +45,7 @@ export class UI {
       </section>
       <main class="home">
         <button class="round mute"></button>
-        <h1><img src="${import.meta.env.BASE_URL}assets/ui/logo.webp" alt="Can I Pet That Dawg?" width="1200" height="640"></h1>
+        <h1><img src="${import.meta.env.BASE_URL}assets/ui/logo.webp" alt="Can I Pet That Dawg?" width="1200" height="600"></h1>
         <p>Choose a dog. Stroke it until its tail wags.</p>
         <ul>${dogs.map((d) => `
           <li><button data-dog="${d.id}" style="--dog:${d.colour}">
