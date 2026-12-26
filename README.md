@@ -4,6 +4,8 @@
 
 > **Make the dog wag its tail.**
 
+[![Play Can I Pet That Dawg?](play-the-game.svg)](https://dawg.games.trovster.com)
+
 Choose your dog and stroke it until its tail wags. Every dog has one spot it loves, and a pace it likes. There is no score, no timer and no way to lose: watch the ears, eyes and tail to see how it's going.
 
 Built with three.js. Run `npm ci` and `npm run dev` with Node 24 (`.nvmrc`). `npm test` checks the rules and every dog file. `npm run build` runs TypeScript and produces `dist/`.
