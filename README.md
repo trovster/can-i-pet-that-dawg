@@ -1,4 +1,4 @@
-![Can I Pet That Dawg?](public/assets/img/og-image.jpg)
+![Can I Pet That Dawg? Make the dog wag its tail.](public/assets/img/og-image.jpg)
 
 # Can I Pet That Dawg?
 
